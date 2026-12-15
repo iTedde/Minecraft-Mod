@@ -2,7 +2,7 @@ package dev.craft.ic2.cable;
 
 import java.util.Locale;
 
-/** The 13 IC2 cable types (IC2 meta order), values from {@code docs/spec/01-eu-system.md} §3. */
+/** The 13 IC2 cable types (IC2 meta order, values from {@code docs/spec/01-eu-system.md} §3) plus the Phase 54 lossless cable. */
 public enum CableType {
     INSULATED_COPPER(0.2, 32, 33, 6, true),
     COPPER(0.3, 8, 33, 4, false),
@@ -16,7 +16,9 @@ public enum CableType {
     GLASS_FIBRE(0.025, 9001, 513, 4, true),
     TIN(0.025, 3, 6, 5, false),
     DETECTOR(0.5, 9001, 2049, 8, false),
-    SPLITTER(0.5, 9001, 2049, 8, false);
+    SPLITTER(0.5, 9001, 2049, 8, false),
+    /** Phase 54 (no pack original): no loss, never melts, fully insulated ({@code docs/spec/54-energie-nachtraege.md}). */
+    LOSSLESS(0.0, 9001, Integer.MAX_VALUE, 6, true);
 
     public static final int INSULATION_BREAKDOWN_ENERGY = 9001;
 

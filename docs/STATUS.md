@@ -4997,11 +4997,36 @@ Slice & Dice, Central Kitchen, Radars, Let It Walk).
 - Stapeln: nur gleicher Ladestand, Stapel > 1 wird nicht geladen/entladen.
 - Issue #6: alle sechs Addons, sofern für NeoForge 1.21.1 verfügbar.
 
+Zahlen freigegeben (Nutzer, 2026-12-15: „Ja, setzt das in einer Session um“), alles in einer Sitzung; **kein
+Client-Test** (Nutzer, 2026-12-15).
+
 ## Erledigt
 - [x] 54.0 Spezifikation `docs/spec/54-energie-nachtraege.md`.
+- [x] 54.1 Quarry-Schnellgang (`QuarryBlockEntity`: 60 000 MJ, 2 000 je Übertragung, Bewegung ≤ 32 MJ/t, `fastDig`
+  bis 16 Blöcke je Tick à 120 MJ ab 1 000 MJ Vorrat). GameTest `quarryFastModeMinesLayerAtOnce` (3×3-Lage innerhalb
+  von 6 Ticks nach dem ersten Block).
+- [x] 54.2 Verlustfreies Kabel `CableType.LOSSLESS` (`craft:lossless_cable`): Verlust 0, Grenze `Integer.MAX_VALUE`,
+  Isolation 9001, 6/16 dick, färbbar; Texturen aus Glasfaser violett umgefärbt; Rezept GWG/GEG/GWG → 4; Lang DE/EN.
+  GameTest `losslessCableCarriesHugePacketWithoutLoss` (1 000 000 EU über 6 Kabel).
+- [x] 54.3 `BatteryItem` (RE-Batterie, Energie-/Lapotronkristall, Lithium-Akku) stapelt bis 16; Laden/Entladen von
+  Stapeln > 1 war in `ElectricItems` schon gesperrt. Alte Stapelgrößen-Patches (geladen = 1) werden beim nächsten
+  Ladevorgang bzw. im Inventar-Tick auf den Standard zurückgesetzt (`set` statt `remove`, sonst fällt auch der
+  Item-Standard weg → 1). GameTest `batteriesStackOnlyWithEqualCharge`; zwei alte Tests auf 16 angepasst.
+- [x] 54.4 Wiki (Änderungen, Strom anschließen, Quarry, Create-Tabelle) DE + EN neu erzeugt, `abweichungen.md`,
+  Testplan §29, Craft **1.3.2**. Herkunft nicht nötig (Rezept-Item). Nebenbei: Datengenerierung erzeugt
+  Dosen-Rezepte für Psychedelicraft-Lebensmittel (Port im Dev-Classpath) – gelöscht, nicht eingecheckt.
+- [x] 54.5 Issue #6, geprüft über api.cfwidget.com + `neoforge.mods.toml` (Create 6.0.10, Architectury 13.0.11,
+  KFF 5.12.0, Dragons Plus 1.11.9, Big Cannons 5.11.7 + Ritchie's, Sable 2.0.6 sind schon im Paket):
+  - Create: Power Grid 0.6.2 (1321420/8880715): Architectury ≥ 13.0.8, Create 6.0.9–6.1.
+  - Create: Extra Gauges 2.3.0 (1263228/10301538) + **Create: Deployer API** 1.1.1 (1516421/10301515; bringt
+    Compat/Constants Manager im Jar mit; FluidLogistics ≥ 1.3.3 nötig, im Paket 1.3.3).
+  - Create Slice & Dice 4.3.4 (659674/8929365): KFF ≥ 5.8, Atmosphere im Jar.
+  - Create: Central Kitchen 2.6.2b (820977/9104646): Dragons Plus ≥ 1.11.9, Farmer's Delight optional.
+  - Create: Radars 5.1.3 (1152836/9785701): Big Cannons ≥ 5.11.2, Create < 6.1.
+  - Let it Walk! 1.0.0 (1780503/9867986, **Beta**): Sable 2.x + **Dashpanels** 2.1 (1585610/8592505).
+  - `releases/Craft-1.3.4-curseforge.zip`: wie 1.3.3 + 8 Manifest-Einträge (124), Craft 1.3.1 → 1.3.2 in
+    `overrides/mods`. Nicht im Client und nicht am Server gestartet.
 
 ## Nächste Schritte
-- Freigabe der Zahlen in `spec/54` (Quarry 60 000 MJ / 2 000 je Übertragung / Schnellgang 120 MJ je Block, max. 16
-  zusätzliche Blöcke je Tick ab 1 000 MJ Puffer; Kabelrezept 6 Glasfaser + 2 Wolframstahlplatten + 1 Energiekristall
-  → 4; Stapelgröße 16).
-- Danach 54.1 Quarry.
+- Paket 1.3.4 am Server und im Client starten (Nutzer); bei Problemen zuerst Let it Walk (Beta) herausnehmen.
+- Client-Test laut Testplan §29, wenn der Nutzer ihn wieder möchte.

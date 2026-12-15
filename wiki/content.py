@@ -165,6 +165,9 @@ Details und Begründung: <a href="#/energie">Energiequellen im Vergleich</a>.</p
     row('Windmühle', 'Faktor 1, Regen ×1,2, Gewitter ×1,5, Bruch ab 5 EU/t, Puffer 4', 'Faktor 2,5, Regen ×1,5, Gewitter ×3, kein Zerfall, Puffer 16', 'windmuehle', CHG),
     row('Koks', '– (im Pack nur über Railcraft, das nicht nachgebaut wird)', 'neues Item: im Generator wie Kohle, im Kohlekraftwerk doppelt so viel', 'koksofen', NEW),
     row('Solarpanel als Leiter', 'jedes Panel braucht ein eigenes Kabel', 'Panels leiten untereinander verlustfrei, ein Kabel am Feld sammelt alles', 'solar-arrays', CHG),
+    row('Quarry', 'Speicher 15 000 MJ, Annahme bis 500 MJ; pro Block ≈ 3 Ticks, also höchstens ≈ 40–50 MJ/t', 'Speicher 60 000 MJ, Annahme bis 2 000 MJ; Schnellgang: ab 1 000 MJ Vorrat bis zu 16 weitere Blöcke je Tick für je 120 MJ (bis ≈ 600–700 MJ/t)', 'quarry', CHG),
+    row('Verlustfreies Kabel', '–', 'neues Kabel ohne Verlust und ohne Paketgrenze, voll isoliert, färbbar; Rezept 6 Glasfaserkabel + 2 Wolframstahlplatten + Energiekristall → 4', 'strom', NEW),
+    row('Batterien und Kristalle', 'geladen nicht stapelbar (RE-Batterie leer bis 16)', 'RE-Batterie, Energie-/Lapotronkristall, Lithium-Akku stapeln bis 16, aber nur bei genau gleichem Ladestand; ein Stapel wird nicht geladen/entladen', 'strom', CHG),
 ])}
 
 <h2 id="chg--tempo">1a. Bewusst geändert: Nichts macht schneller</h2>

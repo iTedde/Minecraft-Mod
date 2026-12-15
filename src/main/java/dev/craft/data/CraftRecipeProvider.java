@@ -1083,6 +1083,10 @@ public final class CraftRecipeProvider extends RecipeProvider {
                 .define('T', CraftItemTagsProvider.INGOTS_TIN).save();
         shaped(Ic2Items.cable(CableType.GLASS_FIBRE), 4, "glass_fibre_cable").pattern("GGG").pattern("RDR").pattern("GGG")
                 .define('G', Items.GLASS).define('R', Items.REDSTONE).define('D', diamond()).save();
+        // Phase 54 (no pack original): lossless cable, no iridium (docs/spec/54-energie-nachtraege.md §2).
+        shaped(Ic2Items.cable(CableType.LOSSLESS), 4, "lossless_cable").pattern("GWG").pattern("GEG").pattern("GWG")
+                .define('G', Ic2Items.cable(CableType.GLASS_FIBRE))
+                .define('W', CraftItemTagsProvider.PLATES_TUNGSTENSTEEL).define('E', Ic2Items.ENERGY_CRYSTAL).save();
         shaped(Ic2Items.cable(CableType.DETECTOR), 1, "detector_cable").pattern(" C ").pattern("RIR").pattern(" R ")
                 .define('C', Ic2Items.ELECTRONIC_CIRCUIT).define('R', Items.REDSTONE)
                 .define('I', Ic2Items.cable(CableType.QUADRUPLE_INSULATED_HV)).save();

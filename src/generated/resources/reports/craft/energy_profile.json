@@ -184,6 +184,20 @@
     },
     {
       "classes": [
+        "CableBlockEntity"
+      ],
+      "conductionLoss": 0.0,
+      "conductorBreakdown": 2147483647,
+      "id": "lossless_cable",
+      "insulationAbsorption": 9001,
+      "insulationBreakdown": 9001,
+      "kinds": [
+        "eu_conductor"
+      ],
+      "values": {}
+    },
+    {
+      "classes": [
         "GeneratorBlockEntity",
         "BaseGeneratorBlockEntity",
         "MachineBlockEntity"
@@ -881,10 +895,10 @@
       ],
       "mjActivation": 25,
       "mjMaxReceived": 100,
-      "mjMaxStored": 15000,
+      "mjMaxStored": 60000,
       "mjMinReceived": 25,
       "values": {
-        "MAX_ENERGY": 15000
+        "MAX_ENERGY": 60000
       }
     },
     {

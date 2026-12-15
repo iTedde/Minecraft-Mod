@@ -60,11 +60,13 @@ aufgeteilt – das Paket kommt um den Kabelverlust kleiner an.</li>
     ['<b>HV</b>', '512 EU', 'MFSU, HV-Array (2 × 512 je Tick)', f"{c('mfsu')}, MV-Transformator (Eingang)", f"{c('glass_fibre_cable')} (0,025 EU/Block)"],
     ['<b>EV</b>', '2048 EU', 'HV-Transformator (hohe Seite)', 'HV-Transformator (Eingang)', f"{c('hv_cable')} und isolierte Varianten"],
 ])}
+{h.note('info', f"Spätes Spiel: Das {c('lossless_cable')} (neu in Craft) verliert nichts, schmilzt nie und gibt keine Stromschläge – egal wie groß das Paket ist. Rezept: 6 Glasfaserkabel, 2 Wolframstahlplatten und 1 Energiekristall ergeben 4 Kabel.")}
 {h.note('warn', 'Ein Kupferkabel schmilzt bei einem Paket ab 33 EU, ein Goldkabel ab 129 EU, Glasfaser ab 513 EU. Unisolierte und schwach isolierte Kabel geben außerdem Stromschläge, wenn große Pakete durchlaufen.')}
 <h2 id="st--speicher">Speicherblöcke (BatBox, MFE, MFSU)</h2>
 <ul>
 <li>Strom geht auf <b>5 Seiten hinein</b> und kommt nur auf der <b>Vorderseite</b> (dem Gesicht mit dem Punkt) wieder heraus – ein Paket pro Tick in Höhe der Stufe (32 / 128 / 512).</li>
 <li>Die Vorderseite zeigt beim Setzen zu dir (auch nach oben/unten, wenn du steil schaust). Mit dem {c('wrench')} kannst du sie auf jede Seite drehen.</li>
+<li>Batterien und Kristalle stapeln bis 16, wenn sie genau gleich geladen sind (z. B. alle leer oder alle voll). Geladen und entladen wird aber immer nur <b>ein einzelnes Stück</b> – ein Stapel im Slot bleibt, wie er ist.</li>
 <li>Oberer Slot lädt Werkzeuge/Batterien, unterer Slot entlädt sie ins Gerät. Ein Knopf in der GUI schaltet das Redstone-Verhalten durch
 (z. B. „Signal, wenn voll“ oder „keine Abgabe bei Redstone“).</li>
 </ul>

@@ -3,6 +3,7 @@ package dev.craft.ic2.item;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -11,10 +12,12 @@ import net.minecraft.world.level.Level;
 
 /**
  * RE battery, energy crystal and lapotron crystal (IC2 {@code ItemBattery}). The RE battery merges IC2's separate
- * empty and charged items: without charge it stacks to 16 and shows no charge bar, as {@code itemBatREDischarged} did.
+ * empty and charged items: without charge it shows no charge bar, as {@code itemBatREDischarged} did.
+ * Phase 54 ({@code docs/spec/54-energie-nachtraege.md} §3): all of them stack to 16 in any charge state; only
+ * identical charges merge, and a stack of more than one is never charged or discharged ({@link ElectricItems}).
  */
 public class BatteryItem extends Item implements ElectricItem {
-    public static final int EMPTY_STACK_SIZE = 16;
+    public static final int STACK_SIZE = 16;
 
     private final int maxCharge;
     private final int transferLimit;
@@ -23,7 +26,7 @@ public class BatteryItem extends Item implements ElectricItem {
     private final boolean reBattery;
 
     public BatteryItem(Properties properties, int maxCharge, int transferLimit, int tier, boolean reBattery) {
-        super(properties.stacksTo(reBattery ? EMPTY_STACK_SIZE : 1).setNoRepair());
+        super(properties.stacksTo(STACK_SIZE).setNoRepair());
         this.maxCharge = maxCharge;
         this.transferLimit = transferLimit;
         this.tier = tier;
@@ -54,14 +57,26 @@ public class BatteryItem extends Item implements ElectricItem {
         return reBattery && ElectricItems.getCharge(stack) <= 0;
     }
 
+    /**
+     * Before Phase 54 RE and lithium batteries patched their stack size (1 when charged, removed when empty). Setting
+     * the default value drops that patch again ({@code remove} would also hide the item's own default), so old
+     * batteries stack again.
+     */
     @Override
     public void onChargeChanged(ItemStack stack, int charge) {
-        if (reBattery) {
-            if (charge > 0) {
-                stack.set(DataComponents.MAX_STACK_SIZE, 1);
-            } else {
-                stack.remove(DataComponents.MAX_STACK_SIZE);
-            }
+        resetStackSize(stack);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!level.isClientSide()) {
+            resetStackSize(stack);
+        }
+    }
+
+    private static void resetStackSize(ItemStack stack) {
+        if (stack.getMaxStackSize() != STACK_SIZE) {
+            stack.set(DataComponents.MAX_STACK_SIZE, STACK_SIZE);
         }
     }
 

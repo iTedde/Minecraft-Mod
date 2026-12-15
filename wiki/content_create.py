@@ -87,6 +87,12 @@ Mahlen, Waschen, Fertigungsketten …).</p>
     ['Pick Up Notifier, Armor Stand Arms', 'Unabhängig von Create: Einblendung aufgehobener Items; Rüstungsständer mit Armen'],
     ['Create Factory Logistics, Create: Factory Routing', 'Erweiterungen für die Create-Fabriklogistik (Fabrik-Anzeigen, Pakete, Verteilung) (ab Paket 1.2.15)'],
     ['StellarCreateOptimization', 'Mehr Bildrate bei großen Create-Anlagen (ab Paket 1.2.15)'],
+    ['<b>Create: Power Grid</b>', 'Stromnetze mit physikalischer Simulation (Spannung, Strom, Widerstand) für Create: Generatoren, Leitungen, Verbraucher (ab Paket 1.3.4)'],
+    ['Create: Extra Gauges (+ Deployer API)', 'Zusätzliche Fabrik-Anzeigen (Factory Gauges) mit Logik, Zählern und Rechenfunktionen (ab Paket 1.3.4)'],
+    ['<b>Create Slice &amp; Dice</b>', 'Mechanischer Schneider: Pflanzen und Lebensmittel automatisch schneiden, auch Farmer\'s-Delight-Rezepte (ab Paket 1.3.4)'],
+    ['<b>Create: Central Kitchen</b>', 'Automatisches Kochen mit Create und Farmer\'s Delight: Kochtopf, Pfanne, Schneidebrett und Mahlzeiten in Maschinen (ab Paket 1.3.4)'],
+    ['Create: Radars', 'Radar, Überwachungsanzeigen und Zielsteuerung – zusammen mit Create Big Cannons für automatische Geschütze (ab Paket 1.3.4)'],
+    ['Let it Walk! (+ Dashpanels)', 'Laufende Konstruktionen (Beine) auf Basis von Sable; Dashpanels bringt Steuerpulte für Redstone (ab Paket 1.3.4, Beta)'],
     ['Polymorph', 'Unabhängig von Create: Wenn mehrere Rezepte dasselbe Raster haben, erscheint an der Werkbank ein Knopf zur Auswahl des Ergebnisses (ab Paket 1.2.15)'],
     ['<b>[Let\'s Do] Brewery</b> (+ Farm &amp; Charm)', 'Unabhängig von Create: Bier und Whiskey brauen, Rausch mit schwankender Kamera, Alkoholtester; Bierfest-Kleidung, Kneipenmöbel. '
      '<b>Herstellung:</b> <b>Hopfen</b> wächst wild in Taiga-Biomen, Gerste/Hafer/Mais u. a. wild in der Welt (Farm &amp; Charm). '

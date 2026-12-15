@@ -162,7 +162,7 @@ public final class AssemblerGameTests {
         helper.assertTrue(item.getMaxCharge() == 100000 && item.getTransferLimit() == 128 && item.getTier() == 1
                 && item.canProvideEnergy(), "battery values");
         ItemStack charged = ElectricItems.charged(battery.copy());
-        helper.assertValueEqual(charged.getMaxStackSize(), 1, "charged battery does not stack");
+        helper.assertValueEqual(charged.getMaxStackSize(), 16, "charged batteries stack too (Phase 54)");
         helper.assertTrue(charged.is(CraftItemTagsProvider.CRAFTING_100K_EU_STORE), "100k EU store");
         ElectricItem pack = GtItems.LITHIUM_BATPACK.get();
         helper.assertTrue(pack.getMaxCharge() == 600000 && pack.getTransferLimit() == 128 && pack.getTier() == 1
