@@ -13,8 +13,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * {@code TileTeleportEnergy}: a sender passes its whole buffer (100 MJ, input × 0.75) to its partners every tick; a
- * receiver gives at most 100 MJ per tick ({@code tickEnergyLimit}) to the adjacent MJ receivers that ask for energy,
+ * {@code TileTeleportEnergy}: a sender passes its whole buffer (input × 0.75) to its partners every tick; a
+ * receiver gives at most {@link TesseractPowerProvider#TELEPORT_MAX_ENERGY} per tick ({@code tickEnergyLimit}, 100 MJ
+ * in the original, uncapped in Craft) to the adjacent MJ receivers that ask for energy,
  * other energy tesseracts excluded. Pipes and conduits see a request only while it can send somewhere.
  */
 public class EnergyTesseractBlockEntity extends TesseractBlockEntity implements PowerReceptor {

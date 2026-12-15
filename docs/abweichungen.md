@@ -412,6 +412,7 @@ Siehe `docs/balancing.md`. Wird hier eingetragen, sobald freigegeben.
 | Quarry-Schnellgang (Phase 54) | Speicher 15 000 MJ, Annahme ≤ 500 MJ je Übertragung, Bewegung `2 + gespeichert/500` MJ/t; pro Block ≈ 3 Ticks → höchstens ≈ 40–50 MJ/t | Speicher 60 000 MJ, Annahme ≤ 2 000 MJ, Bewegung bei 32 MJ/t gekappt; ab 1 000 MJ Vorrat nach jedem erreichten Ziel bis zu 16 weitere Blöcke im selben Tick ohne Kopfbewegung, je 120 MJ (`docs/spec/54-energie-nachtraege.md` §1) | Nutzerwunsch 2026-12-15 | **umgesetzt** |
 | Verlustfreies Kabel (Phase 54) | gibt es nicht | neuer Kabeltyp `craft:lossless_cable`: Verlust 0, kein Paketlimit, Isolation 9001, färbbar; Rezept GWG/GEG/GWG (Glasfaser, Wolframstahlplatte, Energiekristall) → 4, ohne Iridium (§2) | Nutzerwunsch 2026-12-15 | **umgesetzt** |
 | Stapelbare Speicher-Items (Phase 54) | RE-Batterie leer 16 / geladen 1; Energie-/Lapotronkristall 1; GT-Lithium-Akku leer 16 / geladen 1 | alle 16 in jedem Ladestand; nur gleicher Ladestand stapelt (Vanilla-Komponentenvergleich), ein Stapel > 1 wird nirgends geladen/entladen (§3) | Nutzerwunsch 2026-12-15 | **umgesetzt** |
+| Energie-Tesserakt ohne Limit | Puffer und Annahme 100 MJ, Empfänger gibt höchstens 100 MJ/Tick ab (`PowerProviderTeleport`, `tickEnergyLimit`) | alle drei Grenzen 1 000 000 MJ (praktisch unbegrenzt; nicht höher, weil der Puffer ein `float` ist), 25 % Verlust beim Eingang bleiben | Nutzerwunsch 2026-12-15 | **umgesetzt** |
 
 ## Psychedelicraft (Phase 52, eigene Mod)
 

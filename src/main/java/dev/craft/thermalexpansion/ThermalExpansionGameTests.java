@@ -574,6 +574,7 @@ public final class ThermalExpansionGameTests {
         cell.load(new EnergyCellData(100000.0F, 20, 100, false, false));
         helper.assertTrue(sender.getValidOutputs().contains(receiver) && receiver.getValidOutputs().isEmpty(),
                 "the sender sees the receiver");
+        helper.assertTrue(sender.powerRequest() > 100, "uncapped: the sender asks for more than the original 100 MJ");
         helper.runAfterDelay(20, () -> {
             float sent = 100000.0F - cell.getEnergy();
             helper.assertTrue(sent > 0.0F, "the cell feeds the sender");

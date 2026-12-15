@@ -408,6 +408,8 @@ Konfiguration (Zugriff, Modus).
   mit Frequenz, Redstone, Senden und mindestens einem Empfänger. Je Tick gibt ein Sender seinen Puffer reihum an die
   Empfänger; jeder Empfänger höchstens 100 MJ/Tick (`tickEnergyLimit`, beim Empfangen-Modus je Tick neu), verteilt an
   angrenzende MJ-Empfänger (keine Tesserakte) nach deren Anforderung.
+  **In Craft ohne Limit** (Nutzer 2026-12-15): Puffer, Annahme und `tickEnergyLimit` 1 000 000 MJ statt 100 MJ; der
+  25-%-Verlust bleibt (`docs/abweichungen.md`).
 - **Flüssigkeit** (`TileTeleportLiquid`): kein Tank; `fill` (nur Sender mit Frequenz und Redstone) reicht direkt reihum
   an die angrenzenden Tanks der Empfänger weiter (auch beim Simulieren werden die Zähler weitergedreht); nicht leerbar.
 - **Item** (`TileTeleportItem`): ein Slot, nur befüllbar mit Frequenz, Senden, Redstone und leerem Puffer; ein
