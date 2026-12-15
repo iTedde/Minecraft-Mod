@@ -48,7 +48,16 @@ import org.jetbrains.annotations.Nullable;
  * head. MJ: 25 MJ per frame order, 60 MJ per block plus the head movement.
  */
 public class QuarryBlockEntity extends BlockEntity implements PowerReceptor, ConsumptionReadout {
-    public static final int MAX_ENERGY = 15000;
+    /** Phase 54: 60 000 MJ instead of BuildCraft's 15 000 ({@code docs/spec/54-energie-nachtraege.md} §1). */
+    public static final int MAX_ENERGY = 60000;
+    /** Phase 54: maximum MJ per transfer while digging (BuildCraft: 500). */
+    public static final int MAX_DIG_RECEIVE = 2000;
+    /** Phase 54: head movement costs at most what BuildCraft's 15 000 MJ storage allowed (32 MJ/t). */
+    public static final float MAX_MOVE_ENERGY = 32.0F;
+    /** Phase 54 fast mode: energy per extra block, minimum buffer left afterwards, extra blocks per tick. */
+    public static final float FAST_BLOCK_ENERGY = 120.0F;
+    public static final float FAST_RESERVE = 1000.0F;
+    public static final int FAST_MAX_BLOCKS = 16;
     /** {@code forgeChunkLoading.cfg}: {@code maximumChunksPerTicket} of the pack. */
     public static final int MAX_CHUNK_LIST_DEPTH = 25;
 
@@ -131,10 +140,13 @@ public class QuarryBlockEntity extends BlockEntity implements PowerReceptor, Con
             return;
         }
         if (inProcess) {
-            float energyToUse = 2.0F + provider.getEnergyStored() / 500.0F;
+            float energyToUse = Math.min(2.0F + provider.getEnergyStored() / 500.0F, MAX_MOVE_ENERGY);
             float energy = useEnergy(energyToUse, energyToUse);
             if (energy > 0.0F) {
                 moveHead(0.1 + energy / 200.0F);
+                if (!inProcess && isDigging) {
+                    fastDig();
+                }
             }
             sendNetworkUpdate();
         }
@@ -227,7 +239,7 @@ public class QuarryBlockEntity extends BlockEntity implements PowerReceptor, Con
     }
 
     private void dig() {
-        provider.configure(30, 500, 50, MAX_ENERGY);
+        provider.configure(30, MAX_DIG_RECEIVE, 50, MAX_ENERGY);
         if (useEnergy(60.0F, 60.0F) == 60.0F) {
             if (!findTarget(true)) {
                 if (armCreated) {
@@ -239,6 +251,21 @@ public class QuarryBlockEntity extends BlockEntity implements PowerReceptor, Con
             movingHorizontally = true;
             movingVertically = true;
             headTrajectory = Math.atan2(targetZ - headPosZ, targetX - headPosX);
+        }
+    }
+
+    /**
+     * Phase 54 fast mode: after the head reached its target, surplus energy mines further targets in the same tick
+     * without moving the head, {@link #FAST_BLOCK_ENERGY} each, keeping {@link #FAST_RESERVE} stored.
+     */
+    private void fastDig() {
+        for (int i = 0; i < FAST_MAX_BLOCKS; i++) {
+            if (provider.getEnergyStored() - FAST_BLOCK_ENERGY < FAST_RESERVE || !findTarget(true)) {
+                return;
+            }
+            useEnergy(FAST_BLOCK_ENERGY, FAST_BLOCK_ENERGY);
+            setHead(targetX, targetY, targetZ);
+            positionReached();
         }
     }
 

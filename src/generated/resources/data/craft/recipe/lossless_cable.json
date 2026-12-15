@@ -1,0 +1,23 @@
+{
+  "type": "craft:ic2_shaped",
+  "key": {
+    "E": {
+      "item": "craft:energy_crystal"
+    },
+    "G": {
+      "item": "craft:glass_fibre_cable"
+    },
+    "W": {
+      "tag": "c:plates/tungstensteel"
+    }
+  },
+  "pattern": [
+    "GWG",
+    "GEG",
+    "GWG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "craft:lossless_cable"
+  }
+}

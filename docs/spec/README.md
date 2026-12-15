@@ -62,6 +62,7 @@ Vanilla-Klassen/-Felder tragen lesbare Namen (`Block.cobblestone`, `Item.redston
 | `52-psychedelicraft.md` | Port von Psychedelicraft (Fabric, MIT) nach NeoForge 1.21.1 als eigene Mod im Unterordner `psychedelicraft/`: Vorlage, Ersatz der Fabric-Bibliotheken, Teilpakete 52.1–52.6, Kater-Ausbau, Zusammenspiel mit Craft – freigegeben 2026-11-20 (Phase 52) |
 | `53-farming-dimension.md` | Farming-Welt: eigene Dimension mit Portal (Bemooster Bruchstein), in der **alle** Pflanzen aller Mods (auch IC2-Crops) in einem festen Gartenraster wachsen – freigegeben 2026-11-20 (Phase 53) |
 | `38-solarfeld-leitung.md` | Solarpanels leiten verlustfrei untereinander (nur von Panels), ein Kabel an einem Feld sammelt alles – freigegeben 2026-10-29 (Phase 38) |
+| `54-energie-nachtraege.md` | Quarry-Schnellgang, verlustfreies Kabel (Wolframstahl), stapelbare Batterien/Kristalle, Create-Addons aus Issue #6 (Phase 54, Vorschlag) |
 
 Ergänzend: `docs/balancing.md` (Vorschlag, nicht freigegeben), `docs/abweichungen.md`.
 

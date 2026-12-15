@@ -107,6 +107,29 @@ public final class CableGameTests {
         });
     }
 
+    /** Phase 54: the lossless cable delivers a huge packet without loss and does not melt. */
+    @GameTest(template = EMPTY)
+    public static void losslessCableCarriesHugePacketWithoutLoss(GameTestHelper helper) {
+        EnergyNet net = EnergyNets.get(helper.getLevel());
+        TestSource source = new TestSource(helper.absolutePos(new BlockPos(0, 1, 1)), 1_000_000);
+        TestSink sink = new TestSink(helper.absolutePos(new BlockPos(7, 1, 1)));
+        for (int x = 1; x <= 6; x++) {
+            helper.setBlock(new BlockPos(x, 1, 1), Ic2Blocks.cable(CableType.LOSSLESS).get());
+        }
+        net.add(source);
+        net.add(sink);
+        helper.runAfterDelay(1, () -> {
+            helper.assertValueEqual(net.emitEnergyFrom(source, 1_000_000), 0, "undelivered EU");
+            helper.assertValueEqual(sink.received, 1_000_000, "received EU");
+            for (int x = 1; x <= 6; x++) {
+                helper.assertBlockPresent(Ic2Blocks.cable(CableType.LOSSLESS).get(), new BlockPos(x, 1, 1));
+            }
+            net.remove(source);
+            net.remove(sink);
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = EMPTY)
     public static void insulationChangeKeepsColor(GameTestHelper helper) {
         BlockPos a = new BlockPos(1, 1, 1);

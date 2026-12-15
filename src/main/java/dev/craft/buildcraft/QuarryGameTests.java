@@ -111,4 +111,49 @@ public final class QuarryGameTests {
                     "frame marked for decay");
         });
     }
+
+    /** Phase 54 fast mode: with surplus energy the 3×3 stone layer is mined within a few ticks of the first block. */
+    @GameTest(template = LARGE, timeoutTicks = 2400)
+    public static void quarryFastModeMinesLayerAtOnce(GameTestHelper helper) {
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+            }
+        }
+        BlockPos originPos = new BlockPos(3, 1, 3);
+        MarkerBlockEntity origin = marker(helper, originPos);
+        marker(helper, new BlockPos(7, 1, 3));
+        marker(helper, new BlockPos(3, 1, 7));
+        origin.tryConnection();
+        BlockPos quarryPos = new BlockPos(2, 1, 3);
+        BlockPos chestPos = new BlockPos(1, 1, 3);
+        helper.setBlock(chestPos, Blocks.CHEST);
+        helper.setBlock(quarryPos, BcBlocks.QUARRY.get().defaultBlockState()
+                .setValue(QuarryBlock.FACING, Direction.WEST));
+        QuarryBlockEntity quarry = helper.getBlockEntity(quarryPos);
+        helper.onEachTick(() -> quarry.getPowerProvider().setEnergyStored(QuarryBlockEntity.MAX_ENERGY));
+        long[] firstTick = {-1};
+        boolean[] tooSlow = {false};
+        int[] cobble = {0};
+        helper.onEachTick(() -> {
+            ChestBlockEntity chest = helper.getBlockEntity(chestPos);
+            int count = 0;
+            for (int i = 0; i < chest.getContainerSize(); i++) {
+                if (chest.getItem(i).is(Items.COBBLESTONE)) {
+                    count += chest.getItem(i).getCount();
+                }
+            }
+            cobble[0] = count;
+            if (count > 0 && firstTick[0] < 0) {
+                firstTick[0] = helper.getTick();
+            }
+            if (firstTick[0] >= 0 && count < 9 && helper.getTick() - firstTick[0] > 6) {
+                tooSlow[0] = true;
+            }
+        });
+        helper.succeedWhen(() -> {
+            helper.assertFalse(tooSlow[0], "fast mode should mine the 3x3 layer within 6 ticks");
+            helper.assertTrue(cobble[0] >= 9, "whole layer mined");
+        });
+    }
 }

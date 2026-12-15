@@ -13,6 +13,7 @@
     "craft:tin_cable",
     "craft:detector_cable",
     "craft:splitter_cable",
+    "craft:lossless_cable",
     "craft:su_battery",
     "craft:re_battery",
     "craft:ic2_mining_pipe",

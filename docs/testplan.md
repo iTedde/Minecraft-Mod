@@ -358,6 +358,14 @@ Testwelt. Sprache einmal Deutsch, einmal Englisch prüfen. EMI und Xaero's Minim
 | 28.5 | Kater: nach starkem Rausch Effekt „Kater III“ mit Restzeit, Übelkeit in Schüben, Blendung am Tag unter freiem Himmel (Schatten hilft), Übergeben; Wasserflasche/IC2-Kaffee verkürzen, Milch nicht | 52.4 | |
 | 28.6 | EMI: Kategorien Trocknen, Einweichen, Fass/Destille/Kolben, Backen, Flüssigkeits-Zubereitung, Welt-Interaktion (Layout, Tank-Anzeige in mB, Tooltips); Farming-Welt im Paket enthält die Psychedelicraft-Pflanzen; Wiki-Abschnitt „Psychedelicraft“ | 52.5/52.6 | |
 
+### 29 Energie-Nachträge (Phase 54)
+
+| Nr. | Prüfung | Phase | Ergebnis |
+|---|---|---|---|
+| 29.1 | Quarry mit vielen Combustion-Motoren bzw. MJ-Power-Converter: Verbrauchsanzeige deutlich über 50 MJ/t, Bohrkopf springt mehrere Blöcke je Tick, Ausgabe in die Kiste vollständig; mit einem Stirlingmotor Verhalten wie vorher | 54.1 | |
+| 29.2 | Verlustfreies Kabel: Rezept in EMI, violette Textur (Item und Block, alle Farben), MFSU → 50 Kabel → Maschine kommt mit vollem Paket an, HV-Trafo-Pakete (2048) schmelzen nichts, kein Stromschlag | 54.2 | |
+| 29.3 | Batterien/Kristalle: volle stapeln, leere stapeln, halbvolle mit anderem Stand nicht; Stapel im BatBox-Slot wird nicht geladen, Einzelstück schon; alte geladene RE-Batterien aus bestehenden Welten stapeln nach dem ersten Tick im Inventar | 54.3 | |
+
 ## Befunde
 
 | Nr | Datum | Befund | Status |

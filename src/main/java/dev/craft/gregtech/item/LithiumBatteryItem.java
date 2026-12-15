@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * GT {@code GT_EnergyStore_Item} 56/57 (spec 13 §6.4): 100 000 EU, 128 EU/t, tier 1. Like the RE battery the empty
- * item stacks to 16 and the charged one to 1, but a right click does nothing.
+ * item has no charge bar, but a right click does nothing. Phase 54: stacks to 16 in any charge state.
  */
 public class LithiumBatteryItem extends BatteryItem {
     public LithiumBatteryItem(Properties properties) {

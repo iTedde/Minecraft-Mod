@@ -67,7 +67,8 @@ gleichzeitig an einer Maschine hängen; Motoren können auch Motoren dahinter ve
     'Die Quarry baut zuerst den <b>Rahmen</b> (Roboter mit Laser, 25 MJ pro Rahmenblock), dann fährt der <b>Bohrarm</b> aus und gräbt Ebene für Ebene von oben nach unten.',
 ])}
 <ul>
-<li>Pro Block: 60 MJ zum Ansetzen plus Energie für die Bewegung (mehr gespeicherte Energie → schnellerer, aber teurerer Kopf). Speicher 15 000 MJ.</li>
+<li>Pro Block: 60 MJ zum Ansetzen plus Energie für die Bewegung (mehr gespeicherte Energie → schnellerer, aber teurerer Kopf, höchstens 32 MJ/t). Speicher 60 000 MJ, Annahme bis 2 000 MJ je Übertragung.</li>
+<li><b>Schnellgang</b> (neu in Craft): Hat sie nach einem Block noch mindestens 1 000 MJ gespeichert, baut sie im selben Tick bis zu 16 weitere Blöcke ab, je 120 MJ. Mit genug Motoren oder Power Convertern nimmt sie so bis etwa 600–700 MJ/t auf und gräbt rund 15-mal so schnell. Ohne Überschuss arbeitet sie wie im Original.</li>
 <li>Mit einem Stirlingmotor (1 MJ/t) schafft sie grob einen Block alle 3–4 Sekunden; mehrere Motoren oder Combustion-Motoren mit Treibstoff sind deutlich schneller.</li>
 <li>Übersprungen werden Luft, Flüssigkeiten, Pflanzen, Schnee, Ranken. <b>Bedrock, Lava und Öl</b> sperren die Säule darunter.</li>
 <li>Drops ohne Glück/Behutsamkeit. Herumliegende Items in der Nähe des Kopfes sammelt sie mit ein.</li>

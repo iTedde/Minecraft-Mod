@@ -207,8 +207,29 @@ public final class Ic2GameTests {
         helper.succeedWhen(() -> {
             ItemStack battery = batBox.getInventory().get(0);
             helper.assertValueEqual(ElectricItems.getCharge(battery), 1000, "battery charge");
-            helper.assertValueEqual(battery.getMaxStackSize(), 1, "charged RE battery does not stack");
+            helper.assertValueEqual(battery.getMaxStackSize(), 16, "charged RE battery stacks (Phase 54)");
         });
+    }
+
+    /** Phase 54: equal charges stack to 16, different charges do not, and a stack of two is not charged. */
+    @GameTest(template = EMPTY)
+    public static void batteriesStackOnlyWithEqualCharge(GameTestHelper helper) {
+        for (var battery : List.of(Ic2Items.RE_BATTERY.get(), Ic2Items.ENERGY_CRYSTAL.get(),
+                Ic2Items.LAPOTRON_CRYSTAL.get())) {
+            ItemStack full = ElectricItems.charged(new ItemStack(battery));
+            helper.assertValueEqual(full.getMaxStackSize(), 16, "stack size " + battery);
+            helper.assertTrue(ItemStack.isSameItemSameComponents(full, ElectricItems.charged(new ItemStack(battery))),
+                    "full ones merge " + battery);
+            ItemStack partial = new ItemStack(battery);
+            ElectricItems.charge(partial, 1000, Integer.MAX_VALUE, true, false);
+            helper.assertFalse(ItemStack.isSameItemSameComponents(full, partial), "different charges stay apart");
+            ItemStack pair = new ItemStack(battery, 2);
+            helper.assertValueEqual(ElectricItems.charge(pair, 1000, Integer.MAX_VALUE, true, false), 0,
+                    "stack of two is not charged");
+            helper.assertValueEqual(ElectricItems.discharge(full.copyWithCount(2), 1000, Integer.MAX_VALUE, true,
+                    false), 0, "stack of two is not discharged");
+        }
+        helper.succeed();
     }
 
     @GameTest(template = EMPTY, timeoutTicks = 100)

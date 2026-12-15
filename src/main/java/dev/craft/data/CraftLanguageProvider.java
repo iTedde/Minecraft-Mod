@@ -2591,6 +2591,7 @@ public abstract class CraftLanguageProvider extends LanguageProvider {
             cable(CableType.TIN, "Ultra-Low-Current Cable");
             cable(CableType.DETECTOR, "EU-Detector Cable");
             cable(CableType.SPLITTER, "EU-Splitter Cable");
+            cable(CableType.LOSSLESS, "Lossless Cable");
             machine(Ic2Machine.GENERATOR, "Generator");
             machine(Ic2Machine.GEOTHERMAL_GENERATOR, "Geothermal Generator");
             machine(Ic2Machine.WATER_MILL, "Water Mill");
@@ -3008,6 +3009,7 @@ public abstract class CraftLanguageProvider extends LanguageProvider {
             cable(CableType.TIN, "Ultra-Low-Current-Kabel");
             cable(CableType.DETECTOR, "EU-Detektorkabel");
             cable(CableType.SPLITTER, "EU-Splitterkabel");
+            cable(CableType.LOSSLESS, "Verlustfreies Kabel");
             machine(Ic2Machine.GENERATOR, "Generator");
             machine(Ic2Machine.GEOTHERMAL_GENERATOR, "Geothermiegenerator");
             machine(Ic2Machine.WATER_MILL, "Wassermühle");
