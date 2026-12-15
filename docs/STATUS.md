@@ -4983,3 +4983,25 @@ Polymorph und Brewery + Farm & Charm; ohne Project Radio.
 ## Nächste Schritte
 - Server auf genau dieselben Mods umstellen (Psychedelicraft und Project Radio auch dort entfernen), Anmeldung testen.
 - Falls die Anmeldung danach klappt: Psychedelicraft-Netzwerk (Payloads/Registries) als Ursache untersuchen.
+
+# Phase 54 – Energie-Nachträge (2026-12-15)
+
+Nutzer: „Quarry mehr als 50 MJ aufnehmen, Late game Kabel, das quasi kein Limit hat bei Strom, dafür super teuer
+ist, Energy Crystal, Batterien und so stapeln soll gehen“ plus GitHub-Issue #6 (Create: Power Grid, Extra Gauges,
+Slice & Dice, Central Kitchen, Radars, Let It Walk).
+
+## Entschieden (Nutzer, 2026-12-15)
+- Quarry: mehr Strom = schneller, gleiche Kosten pro Block.
+- Kabel: Verlust 0, kein Paketlimit, voll isoliert; Rezept **ohne Iridium** (Nutzer: „Iridium ist zu teuer“), also
+  auch ohne Supraleiter → Glasfaser + Wolframstahl.
+- Stapeln: nur gleicher Ladestand, Stapel > 1 wird nicht geladen/entladen.
+- Issue #6: alle sechs Addons, sofern für NeoForge 1.21.1 verfügbar.
+
+## Erledigt
+- [x] 54.0 Spezifikation `docs/spec/54-energie-nachtraege.md`.
+
+## Nächste Schritte
+- Freigabe der Zahlen in `spec/54` (Quarry 60 000 MJ / 2 000 je Übertragung / Schnellgang 120 MJ je Block, max. 16
+  zusätzliche Blöcke je Tick ab 1 000 MJ Puffer; Kabelrezept 6 Glasfaser + 2 Wolframstahlplatten + 1 Energiekristall
+  → 4; Stapelgröße 16).
+- Danach 54.1 Quarry.
